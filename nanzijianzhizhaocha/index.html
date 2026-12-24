@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>男子兼职找茬政府网站_政务网站体验检测员_政府网站找茬兼职</title>
+<meta name="description" content="男子兼职找茬政府网站：一名普通市民利用业余时间参与政务网站体验检测，记录页面错漏、链接失效与办事流程障碍，并推动问题整改。">
+<meta name="keywords" content="男子兼职找茬政府网站,政务网站体验检测,政府网站找茬兼职,政务服务体验官">
+<meta name="author" content="男子兼职找茬政府网站">
+<meta property="og:title" content="男子兼职找茬政府网站_政务网站体验检测员_政府网站找茬兼职">
+<meta property="og:description" content="记录一名普通市民兼职为政府网站找茬的日常：错别字、死链接、表单卡顿、无障碍缺失，逐一反馈并跟踪整改。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e79'/%3E%3Cpath d='M16 34l10 10 22-24' stroke='%23f2b134' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f6fa8;
+  --accent:#f2b134;
+  --accent-2:#e08e1a;
+  --ink:#1b2430;
+  --muted:#5a6b7d;
+  --line:#d7e0ea;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --ok:#1f7a5c;
+  --warn:#b1442f;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(21,48,80,.08);
+  --shadow-hover:0 14px 34px rgba(21,48,80,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:200}
+.skip:focus{left:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:clamp(1rem,2.4vw,1.18rem);
+  color:var(--brand);letter-spacing:.02em;
+}
+.logo .mark{
+  width:2.1rem;height:2.1rem;flex:0 0 auto;border-radius:9px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:var(--accent);display:grid;place-items:center;font-size:1.05rem;
+}
+.nav{margin-left:auto}
+.nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;
+  color:var(--ink);font-size:.94rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:#e8f0f9;color:var(--brand);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .85rem;font-size:.92rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:active{background:var(--brand-2)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1000px 420px at 85% -10%,rgba(242,177,52,.22),transparent 60%),
+    linear-gradient(150deg,#16375a 0%,#1f4e79 48%,#2f6fa8 100%);
+  color:#eef5fc;padding:clamp(2.2rem,6vw,4.2rem) 0 clamp(2.6rem,7vw,4.6rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:60px;
+  background:var(--bg);
+  clip-path:polygon(0 100%,100% 0,100% 100%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.hero h1{
+  font-size:clamp(1.55rem,4.2vw,2.5rem);line-height:1.3;margin:0 0 1rem;
+  letter-spacing:.01em;
+}
+.hero h1 .hl{color:var(--accent)}
+.hero p{color:#cfdff0;margin:0 0 1rem;max-width:46rem}
+.hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 1.4rem;padding:0;list-style:none}
+.hero-tags li{
+  font-size:.84rem;padding:.28rem .72rem;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#e8f2fb;
+}
+.btn-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:11px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#2a1d05;box-shadow:0 8px 20px rgba(242,177,52,.32)}
+.btn-primary:hover{background:#ffc14d;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:transparent;color:#eaf3fb;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card figcaption{font-size:.83rem;color:#cddff0;padding:.7rem .3rem .2rem}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4rem) 0}
+.sec-head{max-width:52rem;margin-bottom:1.8rem}
+.sec-kicker{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.14em;
+  color:var(--brand-2);background:#e6eff9;border-radius:999px;padding:.22rem .8rem;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.35;margin:0 0 .7rem;color:#12304d}
+h3{font-size:1.08rem;margin:0 0 .5rem;color:#1b4a75}
+.sec-head p{color:var(--muted);margin:0}
+.alt{background:#eaf1f8}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.1rem;box-shadow:var(--shadow);text-align:center;
+}
+.stat .num{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;color:var(--brand);line-height:1.2}
+.stat .label{font-size:.86rem;color:var(--muted)}
+
+/* cards */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#b9d0e6}
+.card h3 .idx{
+  display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:7px;
+  background:#e6eff9;color:var(--brand);font-size:.8rem;margin-right:.45rem;vertical-align:2px;
+}
+.card p{margin:.5rem 0 0;color:#44556a;font-size:.95rem}
+.card .tagline{font-size:.8rem;color:var(--accent-2);font-weight:700;letter-spacing:.04em}
+
+/* article list with filters */
+.toolbar{
+  display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem;
+}
+.toolbar input[type="search"]{
+  flex:1 1 240px;min-width:200px;padding:.66rem .9rem;border-radius:11px;
+  border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.toolbar input[type="search"]:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,168,.16);outline:none}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  padding:.4rem .95rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.pagination{text-align:center;color:var(--muted);font-size:.88rem;margin-top:1rem}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--muted);padding:2.2rem 1rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+.article-meta{font-size:.82rem;color:var(--muted);margin-top:.65rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.article-meta .dot{color:#c3d0dd}
+
+/* review / process */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);
+  border-radius:10px;padding:.95rem 1.1rem;box-shadow:var(--shadow);
+}
+.step .no{
+  width:2rem;height:2rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.step p{margin:.25rem 0 0;color:#44556a;font-size:.95rem}
+
+/* case study */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.2rem);align-items:center}
+.case figure{margin:0}
+.case img{border-radius:16px;box-shadow:var(--shadow-hover);aspect-ratio:4/3;object-fit:cover}
+.case figcaption{font-size:.84rem;color:var(--muted);margin-top:.6rem}
+.case-list{margin:.9rem 0 0;padding-left:1.1rem;color:#44556a;font-size:.95rem}
+.case-list li{margin-bottom:.45rem}
+
+/* action row */
+.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.45rem .9rem;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-2px)}
+.act[aria-pressed="true"]{background:#fff5e0;border-color:var(--accent);color:#8a5a05}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .2rem;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.faq summary{
+  cursor:pointer;padding:.9rem 1.1rem;font-weight:700;color:#12304d;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"＋";color:var(--brand-2);font-weight:800;font-size:1.05rem;flex:0 0 auto;
+  transition:transform .2s;
+}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:0;padding:0 1.1rem 1rem;color:#44556a;font-size:.95rem}
+
+/* footer */
+.site-footer{background:#12304d;color:#c5d6e6;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer a{color:#9fc3e4}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.92rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.83rem;color:#8fabc6;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#12304d;color:#fff;padding:.7rem 1.2rem;border-radius:11px;
+  font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.28s;z-index:300;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1rem;bottom:1.1rem;z-index:250;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:0 8px 20px rgba(31,78,121,.35);
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{width:100%;margin-left:0;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.4rem 0 .6rem;border-top:1px solid var(--line);margin-top:.4rem}
+  .nav a{padding:.7rem .8rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:.7rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:1.6rem}
+  section{padding:2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"男子兼职找茬政府网站",
+  "url":"https://example.org/",
+  "description":"记录一名普通市民利用业余时间兼职参与政务网站体验检测，梳理页面错漏、链接失效、办事流程障碍并跟踪整改。",
+  "foundingDate":"2026-12-24"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"男子兼职找茬政府网站",
+  "url":"https://example.org/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.org/#cases",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <span class="mark" aria-hidden="true">✓</span>
+      <span>男子兼职找茬政府网站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于他</a></li>
+        <li><a href="#work">找茬日常</a></li>
+        <li><a href="#cases">问题台账</a></li>
+        <li><a href="#process">检测流程</a></li>
+        <li><a href="#stats">数据看板</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" style="padding-top:0">
+    <div class="container hero-grid" style="padding:clamp(2.2rem,6vw,4rem) 0">
+      <div>
+        <h1>男子兼职找茬政府网站：把每一次点不开的页面，记成一份清单</h1>
+        <p>利用下班后的两个小时，他打开政务服务网站的搜索框、办事指南和在线表单，从错别字、图像遮挡到跳转失败，一条条记录下来，附上截图与复现步骤，定期汇整后反馈相关运营单位。</p>
+        <ul class="hero-tags">
+          <li>政务网站体验检测</li>
+          <li>政府网站找茬兼职</li>
+          <li>无障碍访问核查</li>
+          <li>办事流程复现</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#cases">查看问题台账</a>
+          <a class="btn btn-ghost" href="#about">了解他是谁</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=70" alt="一名男子在夜间使用笔记本电脑逐页检查政务网站表单" loading="eager" width="1000" height="625">
+        <figcaption>晚间核查现场：浏览器开满标签页，边点边记，遇到异常立刻截图存档。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">关于他</span>
+        <h2>一个普通市民，为什么成了政务网站的常驻找茬人</h2>
+        <p>他并非技术人员出身，只是想办成一件小事。反复卡在“下一页”之后，他决定把恼火变成记录，男子兼职找茬政府网站这件事，就这样从一次吐槽变成了每周固定的习惯。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tagline">起点</span>
+          <h3><span class="idx">1</span>一次办不成的预约</h3>
+          <p>2025年冬天，他在某政务网站预约现场办理，页面反复提示“请稍后重试”，电话咨询后才发现表单字段与指南说明不一致。当天夜里，他写下了第一份包含时间、网址、截图和复现步骤的记录。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">方法</span>
+          <h3><span class="idx">2</span>像写测试用例那样找茬</h3>
+          <p>他把每个页面拆成入口、检索、列表、详情、表单、提交六个环节，逐一尝试空输入、超长输入、断网重连与浏览器返回，重点留心病句、死链、图片缺失和移动端错位。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">边界</span>
+          <h3><span class="idx">3</span>只做公开页面的体验核查</h3>
+          <p>他拒绝使用任何非常规手段，只访问公开可见的信息页与服务页，不提交虚假材料，不干扰后台运行，问题统一整理后通过官方反馈渠道提交，并主动留下复现说明。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">找茬日常</span>
+        <h2>他每周固定要过的六道关</h2>
+        <p>政务网站体验检测不是“挑毛病”三个字能概括的。他把工作切成六道关，每过一关打一次分，只有连续两周无新增问题的栏目，才会暂时从清单里划掉。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>文字与表述</h3>
+          <p>标点错位、年份旧数据、法规名称漏字、办事指南前后口径不一，都在这一关被逐字核对。他习惯把疑似错误先检索原文出处，确认后再登记，避免把新政策误判成旧内容。</p>
+        </article>
+        <article class="card">
+          <h3>链接与跳转</h3>
+          <p>页脚备案信息、友情链接、附件下载、跨站跳转，任何一个出现 404 或跳回首页，他都会记录完整路径。有些链接只在移动端失效，他会分别用手机和电脑各测一遍。</p>
+        </article>
+        <article class="card">
+          <h3>检索与筛选</h3>
+          <p>搜索关键词加空格、加英文、加数字，看结果是否为空、是否错序。筛选项“仅显示本年度”是否真的生效，是他反复验证的一处高频问题点。</p>
+        </article>
+        <article class="card">
+          <h3>表单与校验</h3>
+          <p>手机号位数、证件号校验、验证码倒计时、上传大小提示，他都会按错误演示一遍，确认系统是否给出明确原因，而不是只有一个红色感叹号。</p>
+        </article>
+        <article class="card">
+          <h3>无障碍与适配</h3>
+          <p>键盘能否走完整个菜单、图片是否有替代文字、表单标签是否与输入框关联、字号放大到两倍后是否遮挡，这些都列入政府网站找茬兼职的固定检查项。</p>
+        </article>
+        <article class="card">
+          <h3>整改回访</h3>
+          <p>登记后第七天、第三十天各回访一次，确认修复是否真的上线。有些问题改了又回来，他会在台账里标注“反复”，并把两次截图并列放在同一行。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">问题台账</span>
+        <h2>他最近登记的典型问题，可按类别筛选</h2>
+        <p>台账按发现时间倒序排列，每条都写清了页面位置、复现方式和当前状态。输入关键词或点击标签即可筛选，方便对照查看同类问题。</p>
+      </div>
+      <div class="toolbar" role="search">
+        <label for="searchBox" class="skip">搜索问题</label>
+        <input type="search" id="searchBox" placeholder="输入关键词，如：表单、链接、字号……" autocomplete="off">
+        <div class="chips" role="group" aria-label="问题类别筛选">
+          <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" data-cat="文字" aria-pressed="false">文字表述</button>
+          <button class="chip" data-cat="链接" aria-pressed="false">链接跳转</button>
+          <button class="chip" data-cat="表单" aria-pressed="false">表单校验</button>
+          <button class="chip" data-cat="无障碍" aria-pressed="false">无障碍</button>
+        </div>
+      </div>
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card case-item" data-cat="文字" data-key="标点 法规 名称 错字 指南">
+          <span class="tagline">文字表述</span>
+          <h3>办事指南里两处法规名称写法不一致</h3>
+          <p>同一事项的简介与材料清单引用了同一条例，一处写全称、一处漏字，容易让申请人误以为依据不同。已附两段原文截图并标注行号。</p>
+          <div class="article-meta"><span>2026-12-18</span><span class="dot">·</span><span>状态：已修复</span></div>
+          <div class="actions">
+            <button class="act like" aria-pressed="false"><span aria-hidden="true">♡</span> 有用 <span class="count">37</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card case-item" data-cat="链接" data-key="404 跳转 附件 下载 页脚">
+          <span class="tagline">链接跳转</span>
+          <h3>附件下载链接在移动端跳回首页</h3>
+          <p>桌面端可以正常下载，手机访问同一路径会被重定向到首页。他记录了两端各自的完整地址，并说明复现所需的三步操作。</p>
+          <div class="article-meta"><span>2026-12-11</span><span class="dot">·</span><span>状态：处理中</span></div>
+          <div class="actions">
+            <button class="act like" aria-pressed="false"><span aria-hidden="true">♡</span> 有用 <span class="count">24</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card case-item" data-cat="表单" data-key="校验 手机号 提示 错误 提交">
+          <span class="tagline">表单校验</span>
+          <h3>手机号填错只提示“提交失败”</h3>
+          <p>输入位数不足的手机号，页面没有指出具体字段问题，只弹出通用错误。他把可复现的输入例与期望提示文案一同提交，建议补充字段级说明。</p>
+          <div class="article-meta"><span>2026-12-06</span><span class="dot">·</span><span>状态：已修复</span></div>
+          <div class="actions">
+            <button class="act like" aria-pressed="false"><span aria-hidden="true">♡</span> 有用 <span class="count">42</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card case-item" data-cat="无障碍" data-key="键盘 菜单 焦点 替代文字 字号">
+          <span class="tagline">无障碍</span>
+          <h3>下拉菜单无法用键盘进入二级栏目</h3>
+          <p>仅使用 Tab 键时焦点停在一级栏目后无法展开，键盘用户因此无法进入子栏目。他补充了浏览器版本与操作顺序，并建议增加回车展开。</p>
+          <div class="article-meta"><span>2026-11-29</span><span class="dot">·</span><span>状态：处理中</span></div>
+          <div class="actions">
+            <button class="act like" aria-pressed="false"><span aria-hidden="true">♡</span> 有用 <span class="count">31</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card case-item" data-cat="文字" data-key="年份 数据 过期 统计 更新">
+          <span class="tagline">文字表述</span>
+          <h3>统计栏目仍显示去年数据未更新</h3>
+          <p>栏目页脚标注的统计周期与正文图表年份不一致。他核对了页面上的发布时间，确认属于内容更新遗漏，而非缓存显示问题。</p>
+          <div class="article-meta"><span>2026-11-21</span><span class="dot">·</span><span>状态：已修复</span></div>
+          <div class="actions">
+            <button class="act like" aria-pressed="false"><span aria-hidden="true">♡</span> 有用 <span class="count">19</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card case-item" data-cat="表单" data-key="上传 大小 提示 限值 图片">
+          <span class="tagline">表单校验</span>
+          <h3>上传限值说明缺失，材料反复被拒</h3>
+          <p>页面未标注单个附件大小上限，用户上传后才被告知超限。他建议在按钮旁直接写明格式与体积要求，减少重复操作。</p>
+          <div class="article-meta"><span>2026-11-14</span><span class="dot">·</span><span>状态：已修复</span></div>
+          <div class="actions">
+            <button class="act like" aria-pressed="false"><span aria-hidden="true">♡</span> 有用 <span class="count">28</span></button>
+            <button class="act fav" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="pagination" id="caseCount" aria-live="polite">共 6 条记录，当前显示 6 条。</p>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">检测流程</span>
+        <h2>从发现到闭环，一份问题记录要过五步</h2>
+        <p>他坚持“能复现、能说明、能跟踪”三条原则。凡是无法稳定复现的现象，一律不入台账，避免给整理方增加无效负担。</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="no">1</span>
+          <div>
+            <h3>现场记录</h3>
+            <p>遇到异常立即截屏，记下时间、设备、浏览器与完整访问路径，并简单描述当时正在做什么操作。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="no">2</span>
+          <div>
+            <h3>二次复现</h3>
+            <p>在另一台设备与另一个网络环境下重复同一路径，确认问题是否稳定出现，排除偶发缓存造成的影响。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="no">3</span>
+          <div>
+            <h3>归并同类</h3>
+            <p>把分散在不同页面的同类问题合并成一条，附上典型截图，避免同一类缺陷被拆成几十条重复反馈。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="no">4</span>
+          <div>
+            <h3>提交说明</h3>
+            <p>按“现象、影响、复现步骤、建议”四段格式书写，语言尽量客观，不使用情绪化措辞。</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="no">5</span>
+          <div>
+            <h3>回访确认</h3>
+            <p>在约定周期后重新访问同一路径，确认修改是否生效；若问题反复，则标注并补充新一轮记录。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="case" style="margin-top:2rem">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" alt="桌面上的笔记本与表格清单，记录政务网站体验检测的问题条目" loading="lazy" width="900" height="675">
+          <figcaption>问题清单以表格维护：编号、栏目、发现时间、复现步骤、当前状态五列。</figcaption>
+        </figure>
+        <div>
+          <h3>他反复强调的一件事：不要只写“有问题”</h3>
+          <p>在他的经验里，一条能被快速处理的反馈，往往包含三个信息：在哪个页面的哪个位置、用哪种操作能再次看到、看到之后影响了谁。缺了任何一项，沟通成本都会成倍上升。</p>
+          <ul class="case-list">
+            <li>截图要包含地址栏，方便对方直接定位页面。</li>
+            <li>步骤写到“第几步出现什么”为止，不写主观评价。</li>
+            <li>同一问题只提交一次，补充信息记为后续跟进。</li>
+            <li>对已确认修复的条目保留原始记录，便于统计趋势。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">数据看板</span>
+        <h2>一年多下来，这份台账积累了什么</h2>
+        <p>下列数字来自他的个人记录，按季度整理，仅用于观察问题类型分布与整改节奏，不作为任何形式的绩效评价。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">486</div><div class="label">累计登记问题条目</div></div>
+        <div class="stat"><div class="num">73%</div><div class="label">已确认修复比例</div></div>
+        <div class="stat"><div class="num">29</div><div class="label">涉及的主要栏目数</div></div>
+        <div class="stat"><div class="num">11</div><div class="label">反复出现的问题类型</div></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.2rem">
+        <article class="card">
+          <h3>问题类型分布观察</h3>
+          <p>按类别统计，表单校验与文字表述合计约占一半，链接跳转约占四分之一，无障碍相关条目数量最少，但一旦出现往往影响面更广。他的判断是，越靠近“提交”环节的问题，用户越难自行绕开。</p>
+        </article>
+        <article class="card">
+          <h3>整改节奏的体会</h3>
+          <p>从提交到上线，短的两三天，长的跨越一个季度。他慢慢学会了区分“能马上改”的排版错漏与“需要立项”的功能缺陷，对后者保持耐心，只在每季度回访时更新一次状态。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">常见问答</span>
+        <h2>关于政务网站体验检测，常被问到的几件事</h2>
+        <p>把这些问题一次说清，也省得每次都要从头解释一遍他到底在做什么。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>男子兼职找茬政府网站，具体是做什么工作？</summary>
+          <p>核心工作是在公开可访问的政务服务页面上进行体验核查：逐页检查文字、链接、检索、表单、无障碍与移动端适配，把发现的问题整理成带复现步骤的记录，再通过官方渠道提交并跟踪整改结果。</p>
+        </details>
+        <details>
+          <summary>不是技术出身，也能做政府网站找茬兼职吗？</summary>
+          <p>能。多数高频问题并不需要代码知识，只要耐心按步骤走一遍流程，留意提示文案是否清楚、按钮是否可点、页面是否错位，就能发现。真正需要练习的是描述问题的方式，让接手的人能一次看懂。</p>
+        </details>
+        <details>
+          <summary>发现问题后，应该怎样反馈才有效？</summary>
+          <p>建议按“页面位置、操作步骤、实际表现、期望表现”四段来写，附上含地址栏的截图。避免使用“很难用”“太慢了”这类难以核实的表述，多用可观察的事实描述，能显著提高被采纳的概率。</p>
+        </details>
+        <details>
+          <summary>这项兼职会涉及访问内部系统吗？</summary>
+          <p>不会，也不应该。所有核查都停留在普通用户可见的公开页面，不尝试登录他人账号，不提交虚假材料，不对系统做压力测试。守住这条边界，才能让体验检测这件事长期、正当、可持续。</p>
+        </details>
+        <details>
+          <summary>他的记录会公开吗？怎样保证内容准确？</summary>
+          <p>台账只保留问题描述与状态，不包含个人身份信息与具体账号内容。每条记录在公开前都会再次复核页面是否存在、状态是否更新，避免把已经修复的问题继续当作现存缺陷展示。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>男子兼职找茬政府网站</h3>
+        <p style="font-size:.92rem;margin:.2rem 0 0">一名普通市民的政务网站体验检测笔记。所有内容均基于公开页面的常规访问，问题记录用于说明常见体验缺陷的形成过程。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#about">关于他</a></li>
+          <li><a href="#work">找茬日常</a></li>
+          <li><a href="#cases">问题台账</a></li>
+          <li><a href="#process">检测流程</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#process">政务网站体验检测</a></li>
+          <li><a href="#work">政府网站找茬兼职</a></li>
+          <li><a href="#stats">办事流程复现</a></li>
+          <li><a href="#cases">无障碍访问核查</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 男子兼职找茬政府网站 · 内容为个人体验记录</span>
+      <span>更新日期：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '关闭' : '菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function setActive(){
+    var pos = window.scrollY + 130, idx = 0;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){
+      if(i === idx) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  setActive();
+
+  /* 台账筛选 */
+  var searchBox = document.getElementById('searchBox');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.case-item'));
+  var countEl = document.getElementById('caseCount');
+  var currentCat = 'all', currentKey = '';
+
+  function applyFilter(){
+    var shown = 0;
+    items.forEach(function(el){
+      var catOk = currentCat === 'all' || el.dataset.cat === currentCat;
+      var keyOk = !currentKey || (el.dataset.key + ' ' + el.innerText).toLowerCase().indexOf(currentKey) > -1;
+      var show = catOk && keyOk;
+      el.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    if(shown === 0){
+      if(!document.getElementById('emptyTip')){
+        var d = document.createElement('div');
+        d.className = 'empty';
+        d.id = 'emptyTip';
+        d.textContent = '没有匹配的条目，试试更换关键词或切换到“全部”类别。';
+        document.getElementById('caseGrid').appendChild(d);
+      }
+    } else {
+      var tip = document.getElementById('emptyTip');
+      if(tip) tip.remove();
+    }
+    countEl.textContent = '共 ' + items.length + ' 条记录，当前显示 ' + shown + ' 条。';
+  }
+
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentCat = btn.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  var searchDebounce;
+  searchBox.addEventListener('input', function(){
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(function(){
+      currentKey = searchBox.value.trim().toLowerCase();
+      applyFilter();
+    }, 160);
+  });
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like');
+    if(like){
+      var pressed = like.getAttribute('aria-pressed') === 'true';
+      var countEl2 = like.querySelector('.count');
+      var n = parseInt(countEl2.textContent, 10);
+      countEl2.textContent = pressed ? n - 1 : n + 1;
+      like.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      like.querySelector('span').textContent = pressed ? '♡' : '♥';
+      toast(pressed ? '已取消标记' : '已标记为“有用”');
+      return;
+    }
+    var fav = e.target.closest('.fav');
+    if(fav){
+      var on = fav.getAttribute('aria-pressed') === 'true';
+      fav.setAttribute('aria-pressed', on ? 'false' : 'true');
+      fav.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      toast(on ? '已取消收藏' : '已加入收藏清单');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+    toast('已回到顶部');
+  });
+})();
+</script>
+</body>
+</html>
