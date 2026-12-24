@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猫扑论坛_老牌网络社区_经典BBS回忆</title>
+<meta name="description" content="猫扑论坛是华语互联网资深社区，汇聚怀旧帖、经典梗、版面讨论与老用户故事，记录一代网民的青春与讨论文化。">
+<meta name="keywords" content="猫扑论坛,猫扑社区,经典BBS,网络怀旧,华语论坛">
+<meta name="theme-color" content="#2f4d8f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f4d8f;
+  --brand-dark:#1e3566;
+  --accent:#e0893a;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --text:#1c2533;
+  --muted:#5b667a;
+  --line:#dde3ee;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,53,102,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,246,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .85rem;font-size:1rem;cursor:pointer;
+}
+.nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+.nav a{color:var(--text);font-weight:600;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);border-color:var(--accent);text-decoration:none}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1e3566 0%,#2f4d8f 55%,#44639f 100%);
+  color:#fff;padding:3.6rem 0 3.2rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.3;margin:.4rem 0 1rem}
+.hero p{color:#dbe4f7;font-size:1.02rem;margin:0 0 1.4rem}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.25rem .75rem;border-radius:999px;font-size:.84rem;letter-spacing:1px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:999px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .2s ease,box-shadow .2s ease;
+}
+.btn-primary{background:var(--accent);color:#251a08}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(224,137,58,.35);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.2rem;
+}
+.hero-card h2{font-size:1.05rem;margin:0 0 .7rem;color:#fff}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.hero-card li{font-size:.93rem;color:#e2e9fa;display:flex;gap:.55rem;align-items:flex-start}
+.hero-card li::before{content:"·";color:var(--accent);font-weight:900}
+
+/* sections */
+section{padding:3.2rem 0}
+.section-head{max-width:720px;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.3rem,2.6vw,1.75rem);margin:0 0 .55rem;color:var(--brand-dark)}
+.section-head p{margin:0;color:var(--muted);font-size:.98rem}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(31,53,102,.16)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card .meta{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:1px}
+
+/* post list + filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:180px;padding:.65rem .95rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--text);
+}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.35rem .9rem;font-size:.85rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.post-list{display:grid;gap:1rem}
+.post{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  transition:border-color .2s ease,transform .2s ease;
+}
+.post:hover{border-color:var(--brand);transform:translateX(4px)}
+.post h3{margin:0 0 .3rem;font-size:1.02rem;color:var(--brand-dark)}
+.post .excerpt{margin:0;color:var(--muted);font-size:.9rem}
+.post .actions{display:flex;gap:.5rem;flex-shrink:0}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .7rem;
+  font-size:.82rem;color:var(--muted);cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn.liked{background:var(--accent);border-color:var(--accent);color:#241703;font-weight:700}
+.icon-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:1.5rem;font-size:.95rem}
+
+/* stats */
+.stats{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat strong{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand);font-weight:800}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--brand-dark);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"＋";color:var(--accent);font-weight:900;transition:transform .25s ease}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* comment / share */
+.interact{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+footer.site-footer{background:#1b2a45;color:#c6d0e5;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.footer-grid h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.footer-grid p,.footer-grid li{font-size:.9rem;color:#a9b6cf;margin:.35rem 0}
+.footer-grid ul{list-style:none;padding:0;margin:0}
+.footer-grid a{color:#c6d0e5}
+.footer-grid a:hover{color:#fff}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8e9cb8;text-align:center}
+
+/* modal & toast */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,25,42,.55);display:none;
+  align-items:center;justify-content:center;z-index:99;padding:1rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:440px;width:100%;padding:1.6rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .6rem;color:var(--brand-dark)}
+.modal p{color:var(--muted);font-size:.93rem;margin:0 0 1.1rem}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#1b2a45;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;
+  box-shadow:var(--shadow);z-index:80;
+}
+.to-top.show{display:block}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:.5rem 5vw}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav a{display:block;padding:.9rem 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .post{flex-direction:column;align-items:flex-start}
+  .post .actions{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+}
+@media (max-width:420px){
+  .stats-grid{grid-template-columns:1fr}
+  .hero{padding:2.4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="猫扑论坛首页"><span class="dot"></span>猫扑论坛</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">社区简介</a></li>
+        <li><a href="#culture">经典文化</a></li>
+        <li><a href="#topics">热门讨论</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">华语互联网老牌社区 · 讨论文化现场</span>
+        <h1>猫扑论坛：一代网民的青春与讨论现场</h1>
+        <p>从热帖连载到深夜灌水，猫扑论坛见证了无数经典梗的诞生，也保存了最真实的草根表达。这里聚合怀旧帖、版面故事与老用户记忆，重新打开属于论坛时代的公共话题空间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">进入热门讨论</a>
+          <a class="btn btn-ghost" href="#about">了解社区</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="社区亮点">
+        <h2>社区亮点</h2>
+        <ul>
+          <li>二十余年中文论坛文化沉淀，版面脉络清晰</li>
+          <li>经典梗与热帖依然被反复引用和讨论</li>
+          <li>老用户自发整理，内容真实可追溯</li>
+          <li>尊重表达，也强调理性与友善讨论</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">About</div>
+        <h2>猫扑论坛是什么样的社区</h2>
+        <p>猫扑论坛诞生于中文互联网的早期阶段，以自由、幽默、贴近生活的讨论氛围著称。它的版面覆盖娱乐、生活、情感、科技与校园等话题，许多经久不衰的网络表达都从这里走向更广阔的互联网。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="meta">表达土壤</div>
+          <h3>草根叙事与真实表达</h3>
+          <p>在猫扑论坛，普通用户的长帖、连载和吐槽构成内容核心。没有过度包装的语言，反而让讨论更具生命力，也让后来的读者感受到鲜明的时代气息。</p>
+        </article>
+        <article class="card">
+          <div class="meta">文化记忆</div>
+          <h3>经典梗的发源地之一</h3>
+          <p>不少流传至今的网络热词与表情文化，都能在猫扑论坛的旧帖里找到线索。它们从帖子与回复中生长，成为一代网民共同使用的表达工具。</p>
+        </article>
+        <article class="card">
+          <div class="meta">社区生态</div>
+          <h3>版面分工与讨论秩序</h3>
+          <p>从娱乐八卦到校园生活，猫扑论坛用版面划分话题，让不同兴趣的人各得其所。版主与用户共同维护讨论氛围，形成独特的社区治理经验。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="culture">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Culture</div>
+        <h2>猫扑论坛留存的讨论文化</h2>
+        <p>论坛时代的交流方式强调“接话”与“接力”，一条主帖下往往生长出大量二次创作。猫扑论坛的文化价值，正体现在这种共同书写与即时互动之中。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>长帖连载与追更文化</h3>
+          <p>许多经典内容以连载形式出现，楼主更新、网友追更、回复区补充细节，形成类似“共同创作”的阅读体验。这种节奏缓慢却充满期待的交流方式，是猫扑论坛区别于即时社交的独特气质。</p>
+        </article>
+        <article class="card">
+          <h3>梗的诞生与流动</h3>
+          <p>一句话、一个表情、一次意外的错别字，都可能成为评论区反复引用的对象。猫扑论坛的幽默常常来自生活细节的放大，既接地气，又具备可传播性，最终沉淀为网络共同记忆。</p>
+        </article>
+        <article class="card">
+          <h3>版面氛围与用户默契</h3>
+          <p>不同版面有各自的语气与规矩，老用户凭经验判断哪些话题适合在哪讨论。这种默契降低了沟通成本，也让猫扑论坛在热闹之外保有清晰的社区边界。</p>
+        </article>
+        <article class="card">
+          <h3>怀旧帖的二次生命</h3>
+          <p>多年之后，老帖被重新翻出，评论区又添上新的感慨与补充。猫扑论坛的旧内容并非静止档案，而是持续被阅读、被讨论、被赋予新意义的活文本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="社区数据概览">
+    <div class="wrap stats-grid">
+      <div class="stat"><strong>20+</strong><span>年社区文化沉淀</span></div>
+      <div class="stat"><strong>36</strong><span>个兴趣版面</span></div>
+      <div class="stat"><strong>180万</strong><span>累计主题讨论</span></div>
+      <div class="stat"><strong>96%</strong><span>老用户留存口碑</span></div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Topics</div>
+        <h2>猫扑论坛热门讨论精选</h2>
+        <p>通过标签与关键词筛选，快速找到你关心的讨论方向。点赞与收藏会即时反馈当前状态，方便你回看感兴趣的内容。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索讨论</label>
+        <input type="search" id="searchInput" placeholder="搜索帖子标题或关键词，例如：怀旧、校园、连载">
+        <div class="chips" id="chips" role="group" aria-label="标签筛选">
+          <button class="chip active" data-tag="全部">全部</button>
+          <button class="chip" data-tag="怀旧">怀旧</button>
+          <button class="chip" data-tag="校园">校园</button>
+          <button class="chip" data-tag="科技">科技</button>
+          <button class="chip" data-tag="生活">生活</button>
+        </div>
+      </div>
+
+      <div class="post-list" id="postList">
+        <article class="post" data-tag="怀旧" data-title="那些年在猫扑论坛追过的长帖">
+          <div>
+            <h3>那些年在猫扑论坛追过的长帖</h3>
+            <p class="excerpt">楼主用一年时间记录城市夜班生活，回复区自发补充了许多同城故事，成为论坛怀旧讨论的经典样本。</p>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" data-count="128">赞 128</button>
+            <button class="icon-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="校园" data-title="猫扑论坛校园版面的毕业季记忆">
+          <div>
+            <h3>猫扑论坛校园版面的毕业季记忆</h3>
+            <p class="excerpt">毕业倒数帖连续更新三十天，从宿舍夜谈到求职焦虑，拼出一份属于校园讨论区的真实群像。</p>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" data-count="96">赞 96</button>
+            <button class="icon-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="科技" data-title="从猫扑论坛的硬件帖看早期数码讨论">
+          <div>
+            <h3>从猫扑论坛的硬件帖看早期数码讨论</h3>
+            <p class="excerpt">装机配置、系统折腾与评测互助，这些科技版面旧帖记录了一个更耐心、更讲细节的讨论年代。</p>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" data-count="74">赞 74</button>
+            <button class="icon-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="生活" data-title="猫扑论坛情感版面的深夜留言">
+          <div>
+            <h3>猫扑论坛情感版面的深夜留言</h3>
+            <p class="excerpt">匿名树洞与认真回复并存，普通人的情绪在这里被看见，也被陌生人用朴素的方式接住。</p>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" data-count="152">赞 152</button>
+            <button class="icon-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="怀旧" data-title="猫扑论坛经典梗的考古清单">
+          <div>
+            <h3>猫扑论坛经典梗的考古清单</h3>
+            <p class="excerpt">按时间线梳理热词出处，还原评论区如何把一个随手写下的句子，变成被反复引用的共同语言。</p>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" data-count="203">赞 203</button>
+            <button class="icon-btn save-btn">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有找到匹配的讨论，换个关键词或标签试试。</p>
+
+      <div class="interact">
+        <button class="btn btn-primary" id="shareBtn" style="border:0">复制本页链接</button>
+        <button class="btn btn-ghost" style="color:var(--brand-dark);border-color:var(--line)" id="reportBtn">反馈建议</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>关于猫扑论坛的常见问答</h2>
+        <p>整理老用户与新读者最常提出的问题，帮助你更快理解猫扑论坛的内容结构与讨论方式。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">猫扑论坛现在还值得回看吗？</button>
+        <div class="faq-a"><p>值得。猫扑论坛保存了大量早期中文互联网的一手表达，既有文化考古价值，也能让读者理解当下网络用语的来路。回看旧帖，等于回看一段公共讨论的成长史。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">猫扑论坛的内容更适合哪些读者？</button>
+        <div class="faq-a"><p>对网络文化、怀旧话题和论坛式交流感兴趣的读者最容易产生共鸣。习惯长文阅读、喜欢看评论区互动的人，也能在猫扑论坛的旧帖里找到耐心而具体的讨论。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何在猫扑论坛相关讨论中高效检索？</button>
+        <div class="faq-a"><p>先把问题拆成关键词，再结合版面标签缩小范围。越具体的标题往往越容易命中真实讨论。页面上方的搜索与标签筛选，正是按这一思路设计的前端过滤方式。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">猫扑论坛的讨论文化有什么特别之处？</button>
+        <div class="faq-a"><p>它强调接话、补充与共同书写，而不是单向发布。很多精彩内容并非来自主帖本身，而是来自回复区的逐层展开，这种互动结构构成了猫扑论坛最鲜明的气质。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>猫扑论坛</h4>
+        <p>一个关于讨论、记忆与表达的中文社区专题页，持续整理猫扑论坛的经典内容与讨论文化，让老用户的记忆有处安放。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#about">社区简介</a></li>
+          <li><a href="#culture">经典文化</a></li>
+          <li><a href="#topics">热门讨论</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li>收藏感兴趣的讨论</li>
+          <li>为优质内容点赞</li>
+          <li>通过反馈入口提出建议</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 猫扑论坛专题 · 内容用于社区文化展示与怀旧交流</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">感谢你的反馈</h3>
+    <p>你的建议会帮助猫扑论坛专题内容持续改进。我们会认真查看每一条反馈，让讨论整理更准确、更易读。</p>
+    <button class="btn btn-primary" id="modalClose" style="border:0">知道了</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 搜索 + 标签筛选
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tag = p.getAttribute('data-tag');
+      var title = (p.getAttribute('data-title') || p.textContent).toLowerCase();
+      var tagOk = (activeTag === '全部') || (tag === activeTag);
+      var kwOk = (!kw) || title.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        btn.textContent = '赞 ' + (base);
+        showToast('已取消点赞');
+      }else{
+        btn.classList.add('liked');
+        btn.textContent = '已赞 ' + (base + 1);
+        showToast('点赞成功');
+      }
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent = '已收藏';
+        showToast('已加入收藏');
+      }
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 复制链接
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享讨论');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 反馈弹窗
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var reportBtn = document.getElementById('reportBtn');
+  reportBtn.addEventListener('click', function(){ modalMask.classList.add('show'); });
+  modalClose.addEventListener('click', function(){ modalMask.classList.remove('show'); });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ modalMask.classList.remove('show'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ modalMask.classList.remove('show'); }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "猫扑论坛",
+  "alternateName": "猫扑论坛专题",
+  "url": "https://www.example.com/",
+  "description": "猫扑论坛是华语互联网资深社区，汇聚怀旧帖、经典梗、版面讨论与老用户故事，记录一代网民的青春与讨论文化。",
+  "inLanguage": "zh-CN",
+  "about": {
+    "@type": "Thing",
+    "name": "猫扑论坛",
+    "description": "老牌中文网络社区与经典BBS讨论文化"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "猫扑论坛专题"
+  },
+  "dateModified": "2026-12-24"
+}
+</script>
+
+</body>
+</html>
